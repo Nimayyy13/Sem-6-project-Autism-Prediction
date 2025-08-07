@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autism Screening - Behavioral Questionnaire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .question-card {
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+        .question-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+        }
+        .result-card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .risk-low { background-color: #d4edda; border-color: #c3e6cb; }
+        .risk-medium { background-color: #fff3cd; border-color: #ffeaa7; }
+        .risk-high { background-color: #f8d7da; border-color: #f5c6cb; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>Autism Detection System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/screening">Screening</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/image-analysis">Image Analysis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/chatbot">Chatbot</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <!-- Header -->
+                <div class="text-center mb-5">
+                    <h1 class="display-5 mb-3">Autism Screening Questionnaire</h1>
+                    <p class="lead">Complete this behavioral assessment to evaluate autism risk factors</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" role="progressbar" style="width: 0%" id="progressBar"></div>
+                    </div>
+                    <small class="text-muted">Progress: <span id="progressText">0%</span></small>
+                </div>
+
+                <!-- Questionnaire Form -->
+                <form id="screeningForm">
+                    <div id="questionnaireContainer">
+                        <!-- Questions will be dynamically loaded here -->
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">
+                            <i class="fas fa-arrow-left me-2"></i>Previous
+                        </button>
+                        <button type="button" class="btn btn-primary" id="nextBtn">
+                            Next<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                            <i class="fas fa-check me-2"></i>Submit Assessment
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Results Section -->
+                <div id="resultsSection" style="display: none;">
+                    <div class="card result-card">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0"><i class="fas fa-chart-line me-2"></i>Screening Results</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Risk Assessment</h5>
+                                    <div class="mb-3">
+                                        <strong>Risk Level: </strong>
+                                        <span class="badge" id="riskLevel"></span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Confidence: </strong>
+                                        <span id="confidence"></span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Prediction: </strong>
+                                        <span id="prediction"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Recommendations</h5>
+                                    <ul id="recommendationsList" class="list-unstyled">
+                                        <!-- Recommendations will be loaded here -->
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button class="btn btn-primary me-2" onclick="window.location.href='/dashboard'">
+                                    <i class="fas fa-chart-line me-2"></i>View Dashboard
+                                </button>
+                                <button class="btn btn-outline-primary me-2" onclick="window.location.href='/chatbot'">
+                                    <i class="fas fa-robot me-2"></i>Chat with AI
+                                </button>
+                                <button class="btn btn-outline-secondary" onclick="resetForm()">
+                                    <i class="fas fa-redo me-2"></i>Start New Assessment
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Questionnaire data
+        const questions = [
+            {
+                id: 'social_interaction',
+                text: 'How does the child interact with peers?',
+                options: [
+                    { value: 0, text: 'Engages easily with peers' },
+                    { value: 1, text: 'Some difficulty with peer interaction' },
+                    { value: 2, text: 'Significant challenges with social interaction' }
+                ]
+            },
+            {
+                id: 'communication',
+                text: 'How would you describe the child\'s communication skills?',
+                options: [
+                    { value: 0, text: 'Age-appropriate communication' },
+                    { value: 1, text: 'Slight delays in communication' },
+                    { value: 2, text: 'Significant communication delays' }
+                ]
+            },
+            {
+                id: 'repetitive_behaviors',
+                text: 'Does the child engage in repetitive behaviors?',
+                options: [
+                    { value: 0, text: 'No repetitive behaviors observed' },
+                    { value: 1, text: 'Occasional repetitive behaviors' },
+                    { value: 2, text: 'Frequent repetitive behaviors' }
+                ]
+            },
+            {
+                id: 'sensory_sensitivity',
+                text: 'How does the child respond to sensory stimuli?',
+                options: [
+                    { value: 0, text: 'Normal sensory responses' },
+                    { value: 1, text: 'Some sensory sensitivities' },
+                    { value: 2, text: 'Significant sensory sensitivities' }
+                ]
+            },
+            {
+                id: 'eye_contact',
+                text: 'How does the child make eye contact?',
+                options: [
+                    { value: 0, text: 'Makes appropriate eye contact' },
+                    { value: 1, text: 'Limited eye contact' },
+                    { value: 2, text: 'Avoids eye contact' }
+                ]
+            },
+            {
+                id: 'joint_attention',
+                text: 'Does the child share attention with others?',
+                options: [
+                    { value: 0, text: 'Good joint attention skills' },
+                    { value: 1, text: 'Some difficulty with joint attention' },
+                    { value: 2, text: 'Poor joint attention skills' }
+                ]
+            },
+            {
+                id: 'play_skills',
+                text: 'How does the child engage in play?',
+                options: [
+                    { value: 0, text: 'Age-appropriate play skills' },
+                    { value: 1, text: 'Some delays in play development' },
+                    { value: 2, text: 'Significant delays in play skills' }
+                ]
+            },
+            {
+                id: 'language_development',
+                text: 'How would you describe language development?',
+                options: [
+                    { value: 0, text: 'Age-appropriate language skills' },
+                    { value: 1, text: 'Slight language delays' },
+                    { value: 2, text: 'Significant language delays' }
+                ]
+            },
+            {
+                id: 'motor_skills',
+                text: 'How are the child\'s motor skills?',
+                options: [
+                    { value: 0, text: 'Age-appropriate motor skills' },
+                    { value: 1, text: 'Some motor skill delays' },
+                    { value: 2, text: 'Significant motor skill delays' }
+                ]
+            },
+            {
+                id: 'emotional_regulation',
+                text: 'How does the child regulate emotions?',
+                options: [
+                    { value: 0, text: 'Good emotional regulation' },
+                    { value: 1, text: 'Some emotional regulation challenges' },
+                    { value: 2, text: 'Significant emotional regulation difficulties' }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = {};
+
+        // Initialize questionnaire
+        function initQuestionnaire() {
+            showQuestion(currentQuestion);
+            updateProgress();
+        }
+
+        // Show question
+        function showQuestion(index) {
+            const question = questions[index];
+            const container = document.getElementById('questionnaireContainer');
+            
+            container.innerHTML = `
+                <div class="card question-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="question-number me-3">${index + 1}</div>
+                            <h5 class="mb-0">${question.text}</h5>
+                        </div>
+                        <div class="options">
+                            ${question.options.map((option, i) => `
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="${question.id}" 
+                                           id="${question.id}_${i}" value="${option.value}" 
+                                           ${answers[question.id] === option.value ? 'checked' : ''}>
+                                    <label class="form-check-label" for="${question.id}_${i}">
+                                        ${option.text}
+                                    </label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Update progress
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = Math.round(progress) + '%';
+        }
+
+        // Navigation
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            const currentQuestionData = questions[currentQuestion];
+            const selectedOption = document.querySelector(`input[name="${currentQuestionData.id}"]:checked`);
+            
+            if (!selectedOption) {
+                alert('Please select an option before continuing.');
+                return;
+            }
+            
+            answers[currentQuestionData.id] = parseInt(selectedOption.value);
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+                updateProgress();
+                document.getElementById('prevBtn').style.display = 'inline-block';
+            } else {
+                // Last question
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'inline-block';
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+                updateProgress();
+                document.getElementById('nextBtn').style.display = 'inline-block';
+                document.getElementById('submitBtn').style.display = 'none';
+                
+                if (currentQuestion === 0) {
+                    document.getElementById('prevBtn').style.display = 'none';
+                }
+            }
+        });
+
+        // Submit form
+        document.getElementById('screeningForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Show loading
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+            document.getElementById('submitBtn').disabled = true;
+            
+            try {
+                const response = await fetch('/api/text-screening', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        questionnaire: answers
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showResults(result.result, result.recommendations);
+                } else {
+                    alert('Error processing screening: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error submitting screening: ' + error.message);
+            } finally {
+                document.getElementById('submitBtn').innerHTML = '<i class="fas fa-check me-2"></i>Submit Assessment';
+                document.getElementById('submitBtn').disabled = false;
+            }
+        });
+
+        // Show results
+        function showResults(result, recommendations) {
+            document.getElementById('screeningForm').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            // Set risk level
+            const riskLevelElement = document.getElementById('riskLevel');
+            riskLevelElement.textContent = result.risk_level.toUpperCase();
+            riskLevelElement.className = `badge ${getRiskClass(result.risk_level)}`;
+            
+            // Set other results
+            document.getElementById('confidence').textContent = (result.confidence * 100).toFixed(1) + '%';
+            document.getElementById('prediction').textContent = result.prediction === 1 ? 'High Risk' : 'Low Risk';
+            
+            // Set recommendations
+            const recommendationsList = document.getElementById('recommendationsList');
+            recommendationsList.innerHTML = recommendations.map(rec => 
+                `<li><i class="fas fa-check text-success me-2"></i>${rec}</li>`
+            ).join('');
+        }
+
+        // Get risk class
+        function getRiskClass(riskLevel) {
+            switch(riskLevel) {
+                case 'low': return 'bg-success';
+                case 'medium': return 'bg-warning';
+                case 'high': return 'bg-danger';
+                default: return 'bg-secondary';
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            currentQuestion = 0;
+            answers = {};
+            document.getElementById('screeningForm').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            document.getElementById('prevBtn').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'none';
+            initQuestionnaire();
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initQuestionnaire);
+    </script>
+</body>
+</html> 

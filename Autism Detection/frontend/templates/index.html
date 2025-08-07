@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autism Detection System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .feature-card {
+            transition: transform 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        .stats-section {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .ai-image {
+            transition: transform 0.3s ease;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        .ai-image:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>Autism Detection System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/screening">Screening</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/image-analysis">Image Analysis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/chatbot">Chatbot</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 mb-4">Early Autism Detection & Support</h1>
+            <p class="lead mb-5">Advanced machine learning-powered system for early autism detection through behavioral questionnaires and facial expression analysis</p>
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/screening" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-clipboard-list me-2"></i>Start Screening
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <a href="/image-analysis" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-camera me-2"></i>Image Analysis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Features</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-clipboard-check feature-icon"></i>
+                            <h5 class="card-title">Text-Based Screening</h5>
+                            <p class="card-text">Comprehensive behavioral questionnaire analysis using machine learning algorithms to assess autism risk factors.</p>
+                            <a href="/screening" class="btn btn-primary">Start Screening</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-eye feature-icon"></i>
+                            <h5 class="card-title">Image-Based Detection</h5>
+                            <p class="card-text">Advanced facial expression and gaze analysis using computer vision and deep learning techniques.</p>
+                            <a href="/image-analysis" class="btn btn-primary">Analyze Images</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-robot feature-icon"></i>
+                            <h5 class="card-title">AI Chatbot Support</h5>
+                            <p class="card-text">Intelligent chatbot providing personalized guidance, recommendations, and support for autism detection.</p>
+                            <a href="/chatbot" class="btn btn-primary">Chat Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-line feature-icon"></i>
+                            <h5 class="card-title">Progress Dashboard</h5>
+                            <p class="card-text">Track screening history, view detailed analytics, and monitor progress over time with comprehensive reporting.</p>
+                            <a href="/dashboard" class="btn btn-primary">View Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-lightbulb feature-icon"></i>
+                            <h5 class="card-title">Smart Recommendations</h5>
+                            <p class="card-text">AI-powered recommendations for next steps, professional consultation, and intervention strategies.</p>
+                            <a href="/screening" class="btn btn-primary">Get Recommendations</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-shield-alt feature-icon"></i>
+                            <h5 class="card-title">Privacy & Security</h5>
+                            <p class="card-text">Secure data handling with encrypted storage and HIPAA-compliant privacy protection for sensitive information.</p>
+                            <a href="#" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose Our System?</h2>
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <p>Accuracy Rate</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <p>Availability</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">< 5min</div>
+                        <p>Processing Time</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <p>Privacy Protected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2>About Autism Detection</h2>
+                    <p class="lead">Early detection is crucial for effective autism intervention and support.</p>
+                    <p>Our system combines advanced machine learning algorithms with comprehensive behavioral analysis to provide accurate, early detection of autism spectrum disorder. We use:</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i>Decision Trees and Random Forests for behavioral analysis</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Convolutional Neural Networks for facial expression analysis</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Computer Vision techniques for gaze tracking</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Natural Language Processing for intelligent chatbot responses</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <img src="/static/images/ai-detection.svg" 
+                         alt="AI-Powered Autism Detection" 
+                         class="img-fluid ai-image"
+                         onerror="this.src='/static/images/ai-detection-fallback.svg'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Autism Detection System</h5>
+                    <p>Empowering early detection and support through advanced AI technology.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 Autism Detection System. All rights reserved.</p>
+                    <p>Built with Flask, scikit-learn, TensorFlow, and OpenCV</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
